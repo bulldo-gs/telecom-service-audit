@@ -7,9 +7,9 @@ An account number and service number together identify a line in this review. Tw
 Use a fresh directory with Composer 2 and PHP 8.1 or later. Install from the public Git repository:
 
 ```sh
-composer init --name=example/billing-review --no-interaction
+composer init --name=example/billing-review --author='Workshop Team <team@example.invalid>' --no-interaction
 composer config repositories.bulldogs vcs https://github.com/bulldo-gs/telecom-service-audit
-composer require bulldogs/telecom-service-audit:1.0.0
+composer require bulldogs/telecom-service-audit:1.0.1
 kit=vendor/bulldogs/telecom-service-audit/examples
 vendor/bin/telecom-service-audit "$kit/source.csv" "$kit/before.xlsx" Hierarchy
 ```
