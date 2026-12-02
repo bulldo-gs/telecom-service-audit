@@ -1,0 +1,27 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
+
+if ($argc !== 4) {
+    fwrite(STDERR, "Usage: telecom-service-audit source.csv candidate.xlsx 'Sheet name'\n");
+    exit(2);
+}
+try {
+    $source = realpath($argv[1]);
+    $book = realpath($argv[2]);
+    if (!$source || !$book || !is_file($source) || !is_file($book) || !is_readable($source) || !is_readable($book)) {
+        throw new InvalidArgumentException('Use readable local files.');
+    }
+    $review = (new Bulldogs\Telecom\ServiceAudit())->inspect($source, $book, $argv[3]);
+    echo json_encode($review, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), "\n";
+    exit($review['unconfirmed_pairs'] || $review['held_rows'] ? 1 : 0);
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(2);
+} catch (Throwable $e) {
+    fwrite(STDERR, "Could not read the supplied workbook. Check its format and sheet name.\n");
+    exit(2);
+}
